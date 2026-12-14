@@ -1,0 +1,7 @@
+recovery-output/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+__pycache__/
