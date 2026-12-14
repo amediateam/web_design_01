@@ -23,8 +23,8 @@ for a in assets:
     s=(root/a["file"]).read_text(errors="replace")
     css.append({"file":a["url"].split("/")[-1],"bytes":a["bytes"],"media_queries":len(re.findall(r"@media\b",s)),"keyframes":len(re.findall(r"@(?:-webkit-)?keyframes\b",s)),"font_face":len(re.findall(r"@font-face\b",s))})
 lazy={id for m in mods for id in m["lazy"]}
-resolved={x["id"] for x in w["resolved"] if x["method"]=="u"}
-available={x["id"] for x in w["resolved"] if x["method"]=="u" and r["origin"].rstrip("/")+x["url"] in urls}
+resolved={x["id"] for x in w["resolved"]}
+available={x["id"] for x in w["resolved"] if r["origin"].rstrip("/")+x["url"] in urls}
 out={"assets":len(assets),"types":dict(Counter(kind(a) for a in assets)),"total_bytes":sum(a["bytes"] for a in assets),"failures":len(r["failures"]),"pending":len(r["pending"]),"sources":len(r["sources"]),"map_failures":sum(".map" in f["url"] for f in r["failures"]),"edges":len(r["edges"]),"js_parse_failures":[c["url"] for c in m if c["parse_error"]],"module_declarations":len(mods),"unique_module_ids":len({x["id"] for x in mods}),"lazy_ids":len(lazy),"runtime_resolved_ids":len(resolved),"runtime_available_ids":len(available),"observed_lazy_unavailable":sorted(lazy-available),"routes":routes,"css":css,"api_path_candidates":sorted({p for x in mods for p in x["route_candidates"] if p.startswith("/api/")})}
 (root/"summary-v2.json").write_text(json.dumps(out,indent=2))
 print("SUMMARY_V2",json.dumps(out))
