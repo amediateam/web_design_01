@@ -18,6 +18,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm ls next react react-dom
       - run: npm test
+      - run: python3 -m unittest discover -s tools -p 'test_acceptance_gate.py'
       - run: npm run build
       - name: Smoke test route responses
         run: |
@@ -32,6 +33,7 @@ jobs:
             curl -fsS "http://127.0.0.1:3000$p" >/dev/null
             echo "PASS $p"
           done
+          node tools/route-smoke.mjs
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/missing-route)" = 404
       - uses: actions/upload-artifact@v4
         if: success()

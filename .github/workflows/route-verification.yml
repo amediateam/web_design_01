@@ -1,0 +1,23 @@
+name: V3 observed route verification
+on:
+  push:
+    branches: ['recovery/production-audit']
+    paths: ['src/data/observed-routes.mjs','.github/workflows/route-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/verify-observed-routes.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: observed-route-verification
+          path: recovery-output/observed-route-verification.json
+          retention-days: 7

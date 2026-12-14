@@ -1,0 +1,2 @@
+import {detailPaths} from '../src/data/observed-routes.mjs';
+const base='http://127.0.0.1:3000';let pass=0;for(const p of detailPaths){const r=await fetch(base+p,{redirect:'manual'});await r.arrayBuffer();if(r.status!==200)throw Error(p+' '+r.status);pass++;}for(const p of ['/work/nonexistent-recovery-slug','/changelog/nonexistent-recovery-slug']){const r=await fetch(base+p,{redirect:'manual'});await r.arrayBuffer();if(r.status!==404)throw Error('unknown route '+p+' '+r.status);}console.log('DETAIL_ROUTES',pass,'UNKNOWN_404',2);

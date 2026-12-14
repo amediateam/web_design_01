@@ -70,9 +70,15 @@ jobs:
             sleep 1
           done
           NODE_PATH=/tmp/recovery-browser/node_modules node tools/compare-public.cjs
+      - name: Evaluate strict parity gate
+        if: always()
+        run: |
+          python3 tools/acceptance_gate.py || test "$?" = 2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: browser-comparison-metadata
-          path: recovery-output/browser-comparison.json
+          path: |
+            recovery-output/browser-comparison.json
+            recovery-output/acceptance-gate.json
           retention-days: 7
