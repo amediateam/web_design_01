@@ -4,3 +4,5 @@
 .media-thumbnail{display:grid;place-items:center;width:100%;overflow:hidden;background:var(--subtle);border:1px solid var(--line);border-radius:var(--radius)}.media-thumbnail img{display:block;width:100%;height:100%;object-fit:contain}
 
 .gesture-surface{touch-action:pan-y;min-width:0}.gesture-surface[data-dragging=true]{cursor:grabbing;user-select:none}.gesture-surface video{touch-action:auto}.canvas-diagnostic{display:block;width:100%;height:180px;max-width:480px;border:1px solid var(--line);border-radius:var(--radius)}
+
+.project-route-link{display:block;color:inherit;text-decoration:none}.project-preview{font-size:12px;border:0;background:none;color:var(--muted);padding:4px 2px;text-decoration:underline}.project-preview:focus-visible{outline-offset:2px}

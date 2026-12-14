@@ -23,5 +23,11 @@ await check('fixture_play_decoded',async()=>{await video.evaluate(async v=>{v.mu
 await check('fixture_seek_pause',async()=>{await video.evaluate(v=>{v.pause();v.currentTime=1});await p.waitForFunction(()=>{const v=document.querySelector('video');return v.paused&&!v.seeking&&Math.abs(v.currentTime-1)<.15});});
 await check('fixture_visibility_pause',async()=>{await video.evaluate(async v=>{await v.play();Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;});await p.waitForFunction(()=>document.querySelector('video').paused);});
 await check('fixture_unmount_pause',async()=>{await video.evaluate(async v=>{await v.play();window.__detachedVideo=v;});await p.getByRole('button',{name:'Remove test video'}).click();await video.waitFor({state:'detached'});await p.waitForFunction(()=>window.__detachedVideo.paused);});
-await p.close();console.log('V6_LOCAL_TOTAL',passed);
+await p.close();
+const routePage=await browser.newPage({viewport:{width:1440,height:900}});await routePage.goto(base+'/work');
+await check('route_open_project',async()=>{await routePage.getByRole('link',{name:'ReadAloud',exact:true}).click();await routePage.waitForURL(base+'/work/readaloud');});
+await check('route_arrow_right',async()=>{await routePage.keyboard.press('ArrowRight');await routePage.waitForURL(base+'/work/sparknest');});
+await check('route_escape',async()=>{await routePage.keyboard.press('Escape');await routePage.waitForURL(base+'/work');});
+await check('changelog_heading_size',async()=>{await routePage.goto(base+'/changelog/2025-in-review');const h=routePage.locator('main h1');assert.ok(Math.abs(parseFloat(await h.evaluate(e=>getComputedStyle(e).fontSize))-35.5556)<.1);await routePage.setViewportSize({width:390,height:900});assert.equal(await h.evaluate(e=>getComputedStyle(e).fontSize),'32px');});
+await routePage.close();console.log('V6_LOCAL_TOTAL',passed);
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

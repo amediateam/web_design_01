@@ -1,3 +1,16 @@
 /* Measured V3 shell, breakpoint and internal layout independently chosen. */
 .site-shell{min-height:100dvh}.site-header{height:var(--header-h);position:fixed;inset:0 0 auto;z-index:10;background:var(--surface);padding:0;display:flex;align-items:center;justify-content:center}.site-header-inner{max-width:100%;padding:0 20px}.site-header nav{justify-content:center;gap:4px}.site-header nav a{font-size:13px;border-radius:var(--radius);padding:8px 10px}.site-header nav a[aria-current="page"]{background:var(--subtle)}.gallery-main{padding:0 0 24px;height:calc(100dvh - var(--header-h));margin-top:var(--header-h);display:flex;flex-direction:column;min-height:0;overflow:hidden}.gallery-scroll{overflow-y:auto;min-height:0;flex:1;padding:24px;max-width:1300px;width:100%;margin:0 auto}.gallery-dock{align-self:center;justify-content:center;gap:4px;height:36px;flex:none;border:1px solid var(--line);border-radius:var(--radius);padding:0 8px;align-items:center;background:var(--surface)}.gallery-dock a{font-size:12px;padding:4px 8px}.article-main{max-width:var(--article-main);margin:var(--header-h) auto 0;padding:48px 40px 96px;min-height:60vh}.article-content{max-width:var(--article-content);margin:0 auto}.site-footer{max-width:var(--article-content);margin:0 auto;padding:16px 24px 32px;border-top:1px solid var(--line);font-size:13px}.status-shell .article-main{max-width:1296px}.status-shell .article-content{max-width:var(--article-content)}.detail-header{padding:24px 0 8px}.back-link{font-size:13px;color:var(--muted)}.detail-body{margin:24px 0}.detail-links{justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:32px}.related-entries{border-top:1px solid var(--line);padding-top:20px}.related-entries ul{padding-left:20px}.related-entries li{padding:5px 0}
 @media(max-width:700px){.site-header{position:relative;justify-content:flex-start}.site-header nav{justify-content:flex-start}.site-header nav a{padding:5px 7px}.gallery-main{margin-top:0}.gallery-scroll{padding:16px 20px}.article-main{margin-top:0;padding:24px 24px 96px}.article-content{max-width:none}}
+
+/* V6: measured wide project main and media-before-heading order. Internal stage size is inferred. */
+.project-detail-shell .article-main{max-width:none;padding:0 0 96px}
+.project-detail-shell .article-content{max-width:none}
+.project-detail-top,.project-detail-copy{max-width:585px;margin:0 auto;padding:20px 0}
+.project-detail-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.project-detail-top p{margin:0;font-size:12px}
+.project-stage{max-width:1040px;margin:0 auto;padding:16px 24px}
+.project-stage .media-sequence{margin:0}
+.project-stage .media-surface{max-height:70vh}
+.changelog-detail h1{font-size:35.5556px;line-height:1.1}
+.status-shell .article-main{padding-bottom:0}
+@media(max-width:700px){.project-detail-top,.project-detail-copy{max-width:none;padding:20px 24px}.project-stage{padding:12px 24px}.changelog-detail h1{font-size:32px}.status-shell .article-main{padding:24px 24px 0}}
