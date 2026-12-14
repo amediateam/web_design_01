@@ -1,0 +1,23 @@
+name: V7 targeted gallery controls
+on:
+  push:
+    branches: ['recovery/production-audit']
+    paths: ['tools/gallery-target-v7.cjs','.github/workflows/gallery-target-v7.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --prefix /tmp/recovery-browser --no-audit --no-fund playwright@1.58.2
+      - run: /tmp/recovery-browser/node_modules/.bin/playwright install --with-deps chromium
+      - run: NODE_PATH=/tmp/recovery-browser/node_modules node tools/gallery-target-v7.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gallery-target-v7-metadata
+          path: recovery-output/gallery-target-v7.json
+          retention-days: 7
