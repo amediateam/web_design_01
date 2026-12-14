@@ -1,6 +1,8 @@
 recovery-output/
 node_modules/
 dist/
+.next/
+out/
 .env
 .env.*
 !.env.example

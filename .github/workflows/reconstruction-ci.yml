@@ -1,0 +1,41 @@
+name: Reconstruction scaffold CI
+on:
+  push:
+    branches: ['recovery/production-audit']
+    paths: ['package.json','src/**','tests/**','next.config.mjs','.github/workflows/reconstruction-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm ls next react react-dom
+      - run: npm test
+      - run: npm run build
+      - name: Smoke test route responses
+        run: |
+          npm run start -- --hostname 127.0.0.1 > /tmp/reconstruction.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          for p in / /work /about /blueprintlab /changelog /status; do
+            curl -fsS "http://127.0.0.1:3000$p" >/dev/null
+            echo "PASS $p"
+          done
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/missing-route)" = 404
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: reconstruction-lockfile
+          path: package-lock.json
+          retention-days: 7
