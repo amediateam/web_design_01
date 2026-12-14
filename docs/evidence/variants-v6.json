@@ -1,0 +1,412 @@
+{
+  "run": 49258192494,
+  "variants": [
+    {
+      "id": 13772,
+      "variants": [
+        {
+          "chunk": "/_next/static/chunks/app/layout-ae97acd09637e361.js",
+          "sha256": "3b59cfc1c5382e632def1cf9039d7c6e922aa51d4a3b3a05ed44acf44835090b",
+          "bytes": 272,
+          "imports": [
+            36572
+          ],
+          "lazy": [],
+          "signals": [
+            "usePathname",
+            "useRouter",
+            "useSearchParams"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        },
+        {
+          "chunk": "/_next/static/chunks/9178-5003c446c728ea45.js",
+          "sha256": "8777486899ffe196f049579643b85330f73f386aeecf2b3f8e88dde5fe976c81",
+          "bytes": 259,
+          "imports": [
+            36572
+          ],
+          "lazy": [],
+          "signals": [
+            "usePathname",
+            "useRouter",
+            "useSearchParams"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        }
+      ],
+      "sameSignatures": true,
+      "status": "UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF"
+    },
+    {
+      "id": 14108,
+      "variants": [
+        {
+          "chunk": "/_next/static/chunks/app/layout-ae97acd09637e361.js",
+          "sha256": "11196eaec90ff258d8b454f83d91178aad0f6afd35314ce27078bf4e2af209be",
+          "bytes": 2435,
+          "imports": [
+            13772,
+            89659
+          ],
+          "lazy": [],
+          "signals": [
+            "addEventListener",
+            "duration",
+            "removeEventListener",
+            "requestAnimationFrame",
+            "useCallback",
+            "useEffect",
+            "usePathname",
+            "useRef"
+          ],
+          "jsx": [],
+          "events": [
+            "scroll",
+            "visibilitychange"
+          ],
+          "routeHints": [
+            "/api/analytics/track"
+          ]
+        },
+        {
+          "chunk": "/_next/static/chunks/app/(portfolio)/layout-5c4d440d9880eb21.js",
+          "sha256": "cd7f51a719cd1e1bbfcb4843127a3640eff3045a44a06824308b9011f4bf549d",
+          "bytes": 2435,
+          "imports": [
+            13772,
+            89659
+          ],
+          "lazy": [],
+          "signals": [
+            "addEventListener",
+            "duration",
+            "removeEventListener",
+            "requestAnimationFrame",
+            "useCallback",
+            "useEffect",
+            "usePathname",
+            "useRef"
+          ],
+          "jsx": [],
+          "events": [
+            "scroll",
+            "visibilitychange"
+          ],
+          "routeHints": [
+            "/api/analytics/track"
+          ]
+        }
+      ],
+      "sameSignatures": true,
+      "status": "UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF"
+    },
+    {
+      "id": 62212,
+      "variants": [
+        {
+          "chunk": "/_next/static/chunks/2212.9c90e6529af18cc7.js",
+          "sha256": "fd151b40de552d255a99ce5c2c59cd827025903e9571db8abc55316ab952382c",
+          "bytes": 931,
+          "imports": [
+            12682,
+            62955,
+            64129,
+            7068,
+            79573,
+            91794
+          ],
+          "lazy": [],
+          "signals": [
+            "jsx"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        },
+        {
+          "chunk": "/_next/static/chunks/9831.e737cd0f5720bffb.js",
+          "sha256": "d50ec15c7a067fbd10f1545a0c1ce1445b03d3bf567ce04ba960dbf2ac478dfe",
+          "bytes": 931,
+          "imports": [
+            12682,
+            62955,
+            64129,
+            7068,
+            79573,
+            91794
+          ],
+          "lazy": [],
+          "signals": [
+            "jsx"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        }
+      ],
+      "sameSignatures": true,
+      "status": "UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF"
+    },
+    {
+      "id": 70191,
+      "variants": [
+        {
+          "chunk": "/_next/static/chunks/app/layout-ae97acd09637e361.js",
+          "sha256": "d51a1cb87afccea83513897646098a3afee8cbcd519a0eed9d34f599e59879d2",
+          "bytes": 3313,
+          "imports": [
+            89659
+          ],
+          "lazy": [],
+          "signals": [
+            "addEventListener",
+            "createElement",
+            "matchMedia",
+            "removeEventListener",
+            "useCallback",
+            "useEffect",
+            "useMemo",
+            "useState"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        },
+        {
+          "chunk": "/_next/static/chunks/587-e2a1afeb2cb816a3.js",
+          "sha256": "f62c344e56d5dd274778bcdb29e0e0809b9e52b950bfd3a0d2f17dcdeb3d1d71",
+          "bytes": 3313,
+          "imports": [
+            89659
+          ],
+          "lazy": [],
+          "signals": [
+            "addEventListener",
+            "createElement",
+            "matchMedia",
+            "removeEventListener",
+            "useCallback",
+            "useEffect",
+            "useMemo",
+            "useState"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        }
+      ],
+      "sameSignatures": true,
+      "status": "UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF"
+    },
+    {
+      "id": 80237,
+      "variants": [
+        {
+          "chunk": "/_next/static/chunks/2519.f0378cd5c31e56df.js",
+          "sha256": "0dbceb15dfdf11bd1ed6ad974a700957c79baa29fc9bebe746be0eb7b8dfeae9",
+          "bytes": 2492,
+          "imports": [
+            62955,
+            89659,
+            90170,
+            96439
+          ],
+          "lazy": [],
+          "signals": [
+            "jsx",
+            "jsxs",
+            "preventDefault",
+            "useRef"
+          ],
+          "jsx": [
+            "button"
+          ],
+          "events": [
+            "onClick",
+            "onKeyDown",
+            "onValueChange"
+          ],
+          "routeHints": []
+        },
+        {
+          "chunk": "/_next/static/chunks/app/(portfolio)/layout-5c4d440d9880eb21.js",
+          "sha256": "2a1766824fa76ec56b22464c0ed0df3ceef6ef9be8bbea72b9646e574e2a5c39",
+          "bytes": 2492,
+          "imports": [
+            62955,
+            89659,
+            90170,
+            96439
+          ],
+          "lazy": [],
+          "signals": [
+            "jsx",
+            "jsxs",
+            "preventDefault",
+            "useRef"
+          ],
+          "jsx": [
+            "button"
+          ],
+          "events": [
+            "onClick",
+            "onKeyDown",
+            "onValueChange"
+          ],
+          "routeHints": []
+        }
+      ],
+      "sameSignatures": true,
+      "status": "UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF"
+    },
+    {
+      "id": 91794,
+      "variants": [
+        {
+          "chunk": "/_next/static/chunks/6546.be1f7b6a44894615.js",
+          "sha256": "eeaa9535f70a6252836887c7a15d4efa766bfda59765c191881b60270746c4bd",
+          "bytes": 188,
+          "imports": [
+            62955
+          ],
+          "lazy": [],
+          "signals": [
+            "jsx"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        },
+        {
+          "chunk": "/_next/static/chunks/9831.e737cd0f5720bffb.js",
+          "sha256": "10f494cdf2ceb4550b392b6629fae230a149bcaa208c84e7ad4266db36b3d731",
+          "bytes": 188,
+          "imports": [
+            62955
+          ],
+          "lazy": [],
+          "signals": [
+            "jsx"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        }
+      ],
+      "sameSignatures": true,
+      "status": "UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF"
+    },
+    {
+      "id": 92774,
+      "variants": [
+        {
+          "chunk": "/_next/static/chunks/2519.f0378cd5c31e56df.js",
+          "sha256": "f7b6a80120387c54f821764045368599704937bb410877b6dbfd5b59aa97b083",
+          "bytes": 146,
+          "imports": [
+            26192
+          ],
+          "lazy": [],
+          "signals": [],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        },
+        {
+          "chunk": "/_next/static/chunks/587-e2a1afeb2cb816a3.js",
+          "sha256": "81e9769b0d0f697b4c65ecd26ab80c4ffabdb99be7d374ef654408477b42198e",
+          "bytes": 146,
+          "imports": [
+            26192
+          ],
+          "lazy": [],
+          "signals": [],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        }
+      ],
+      "sameSignatures": true,
+      "status": "UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF"
+    },
+    {
+      "id": 96439,
+      "variants": [
+        {
+          "chunk": "/_next/static/chunks/2519.f0378cd5c31e56df.js",
+          "sha256": "2b0af2879eb3a75b5a382650cb84b7b5baf23626ba43fbbace7dfe6e8f51f076",
+          "bytes": 158,
+          "imports": [
+            15374,
+            42573,
+            89659
+          ],
+          "lazy": [],
+          "signals": [
+            "useState"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        },
+        {
+          "chunk": "/_next/static/chunks/587-e2a1afeb2cb816a3.js",
+          "sha256": "25f80fbe5e878410d78d9ca133958bce2e356f67c250db7f4319c5d999519325",
+          "bytes": 158,
+          "imports": [
+            15374,
+            42573,
+            89659
+          ],
+          "lazy": [],
+          "signals": [
+            "useState"
+          ],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        }
+      ],
+      "sameSignatures": true,
+      "status": "UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF"
+    },
+    {
+      "id": 99840,
+      "variants": [
+        {
+          "chunk": "/_next/static/chunks/2519.f0378cd5c31e56df.js",
+          "sha256": "0d705152560b350c1080d53d786e5f0b2e61d595ea6dc5741160a3898e9efa5c",
+          "bytes": 157,
+          "imports": [
+            26192
+          ],
+          "lazy": [],
+          "signals": [],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        },
+        {
+          "chunk": "/_next/static/chunks/587-e2a1afeb2cb816a3.js",
+          "sha256": "5d2fd8d26448fa30ba655c6232b60ad02f22b8e3e524e7fa72f472c1f10b1cb0",
+          "bytes": 157,
+          "imports": [
+            26192
+          ],
+          "lazy": [],
+          "signals": [],
+          "jsx": [],
+          "events": [],
+          "routeHints": []
+        }
+      ],
+      "sameSignatures": true,
+      "status": "UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF"
+    }
+  ]
+}

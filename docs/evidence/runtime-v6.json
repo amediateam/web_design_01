@@ -1,0 +1,2129 @@
+{
+  "run": 49258192494,
+  "scope": "restricted same-origin observations; hidden first elements may have zero rect",
+  "geometry": [
+    {
+      "route": "/work",
+      "width": 390,
+      "status": 200,
+      "path": "/work",
+      "viewport": [
+        390,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          96,
+          375,
+          804
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "24px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            100,
+            848,
+            176,
+            36
+          ],
+          "position": "static",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "3.35544e+07px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [
+        {
+          "rect": [
+            -7,
+            414,
+            253,
+            240
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            240,
+            456,
+            237,
+            219
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            507,
+            437,
+            263,
+            245
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            812,
+            376,
+            304,
+            287
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "images": 14,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/work",
+      "width": 768,
+      "status": 200,
+      "path": "/work",
+      "viewport": [
+        768,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          753,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          72,
+          753,
+          828
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 0px 24px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            285,
+            11,
+            184,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            297,
+            853,
+            158,
+            32
+          ],
+          "position": "static",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "3.72827e+07px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [
+        {
+          "rect": [
+            4,
+            298,
+            303,
+            252
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            295,
+            356,
+            285,
+            239
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            617,
+            383,
+            257,
+            233
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            950,
+            369,
+            334,
+            257
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "images": 14,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/work",
+      "width": 1024,
+      "status": 200,
+      "path": "/work",
+      "viewport": [
+        1024,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1009,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          72,
+          1009,
+          828
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 0px 24px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            405,
+            11,
+            200,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            425,
+            853,
+            158,
+            32
+          ],
+          "position": "static",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "3.72827e+07px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [
+        {
+          "rect": [
+            8,
+            245,
+            375,
+            306
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            368,
+            317,
+            354,
+            290
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            766,
+            355,
+            322,
+            284
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            1182,
+            347,
+            412,
+            304
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "images": 14,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/work",
+      "width": 1440,
+      "status": 200,
+      "path": "/work",
+      "viewport": [
+        1440,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1425,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          72,
+          1425,
+          828
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 0px 24px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            613,
+            11,
+            200,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            633,
+            853,
+            158,
+            32
+          ],
+          "position": "static",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "3.72827e+07px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [
+        {
+          "rect": [
+            13,
+            147,
+            525,
+            416
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            518,
+            250,
+            496,
+            394
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            1077,
+            303,
+            452,
+            383
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            1662,
+            292,
+            579,
+            411
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "images": 14,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 390,
+      "status": 200,
+      "path": "/about",
+      "viewport": [
+        390,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          96,
+          375,
+          2501
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 24px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "24px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 768,
+      "status": 200,
+      "path": "/about",
+      "viewport": [
+        768,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          753,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          3,
+          72,
+          747,
+          1864
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 40px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            282,
+            18,
+            190,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 1024,
+      "status": 200,
+      "path": "/about",
+      "viewport": [
+        1024,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1009,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          131,
+          72,
+          747,
+          1864
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 40px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            402,
+            18,
+            206,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "status": 200,
+      "path": "/about",
+      "viewport": [
+        1440,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1425,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          339,
+          72,
+          747,
+          1864
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 40px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            610,
+            18,
+            206,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/blueprintlab",
+      "width": 390,
+      "status": 200,
+      "path": "/blueprintlab",
+      "viewport": [
+        390,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          96,
+          375,
+          1350
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 24px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "24px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/blueprintlab",
+      "width": 1440,
+      "status": 200,
+      "path": "/blueprintlab",
+      "viewport": [
+        1440,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1425,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          339,
+          72,
+          747,
+          1056
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 40px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            586,
+            18,
+            253,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [
+        {
+          "rect": [
+            420,
+            883,
+            585,
+            26
+          ],
+          "position": "static",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "12px",
+          "radius": "0px",
+          "fontSize": "18.3333px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/changelog",
+      "width": 390,
+      "status": 200,
+      "path": "/changelog",
+      "viewport": [
+        390,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          96,
+          375,
+          24491
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 24px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          24,
+          120,
+          327,
+          31
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "24px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/changelog",
+      "width": 1440,
+      "status": 200,
+      "path": "/changelog",
+      "viewport": [
+        1440,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1425,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          339,
+          72,
+          747,
+          27944
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 40px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          420,
+          120,
+          585,
+          31
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            593,
+            18,
+            239,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/status",
+      "width": 390,
+      "status": 200,
+      "path": "/status",
+      "viewport": [
+        390,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          96,
+          375,
+          3563
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 24px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          24,
+          120,
+          327,
+          31
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "24px",
+        "transition": "0s",
+        "animation": "0.38s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [],
+      "cards": [
+        {
+          "rect": [
+            24,
+            279,
+            327,
+            334
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px 0px 64px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        },
+        {
+          "rect": [
+            24,
+            613,
+            327,
+            334
+          ],
+          "position": "static",
+          "display": "list-item",
+          "padding": "0px 0px 64px",
+          "gap": "normal",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/status",
+      "width": 1440,
+      "status": 200,
+      "path": "/status",
+      "viewport": [
+        1440,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1425,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          65,
+          72,
+          1296,
+          828
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 40px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "clip visible"
+      },
+      "h1": {
+        "rect": [
+          420,
+          120,
+          585,
+          31
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0.38s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            635,
+            18,
+            155,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/work/readaloud",
+      "width": 390,
+      "status": 200,
+      "path": "/work/readaloud",
+      "viewport": [
+        390,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          176,
+          390,
+          1173
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 0px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          24,
+          858,
+          127,
+          31
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "24px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [],
+      "cards": [],
+      "images": 14,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/work/readaloud",
+      "width": 1440,
+      "status": 200,
+      "path": "/work/readaloud",
+      "viewport": [
+        1440,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1425,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          72,
+          1425,
+          1620
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 0px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          420,
+          938,
+          127,
+          31
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            613,
+            18,
+            200,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [],
+      "images": 14,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/work/dakira",
+      "width": 390,
+      "status": 200,
+      "path": "/work/dakira",
+      "viewport": [
+        390,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          176,
+          390,
+          3060
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 0px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          24,
+          858,
+          76,
+          31
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "24px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [],
+      "cards": [],
+      "images": 14,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/work/dakira",
+      "width": 1440,
+      "status": 200,
+      "path": "/work/dakira",
+      "viewport": [
+        1440,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1425,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          72,
+          1425,
+          3710
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 0px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          420,
+          938,
+          75,
+          31
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "26.6667px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            613,
+            18,
+            200,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [],
+      "images": 14,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/changelog/2025-in-review",
+      "width": 390,
+      "status": 200,
+      "path": "/changelog/2025-in-review",
+      "viewport": [
+        390,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          0,
+          96,
+          375,
+          6891
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 24px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          24,
+          176,
+          219,
+          39
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "32px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    },
+    {
+      "route": "/changelog/2025-in-review",
+      "width": 1440,
+      "status": 200,
+      "path": "/changelog/2025-in-review",
+      "viewport": [
+        1440,
+        900
+      ],
+      "header": {
+        "rect": [
+          0,
+          0,
+          1425,
+          72
+        ],
+        "position": "fixed",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "main": {
+        "rect": [
+          339,
+          72,
+          747,
+          5166
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px 40px 96px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "16px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "h1": {
+        "rect": [
+          420,
+          170,
+          219,
+          39
+        ],
+        "position": "static",
+        "display": "block",
+        "padding": "0px",
+        "gap": "normal",
+        "radius": "0px",
+        "fontSize": "35.5556px",
+        "transition": "0s",
+        "animation": "0s",
+        "touchAction": "auto",
+        "overflow": "visible"
+      },
+      "nav": [
+        {
+          "rect": [
+            593,
+            18,
+            239,
+            36
+          ],
+          "position": "relative",
+          "display": "flex",
+          "padding": "0px",
+          "gap": "4px",
+          "radius": "0px",
+          "fontSize": "16px",
+          "transition": "0s",
+          "animation": "0s",
+          "touchAction": "auto",
+          "overflow": "visible"
+        }
+      ],
+      "cards": [],
+      "images": 0,
+      "video": 0,
+      "dialogs": 0,
+      "canvas": 0,
+      "overflow": false
+    }
+  ],
+  "actions": [
+    {
+      "name": "open_project",
+      "before": {
+        "path": "/work",
+        "dialogs": 0,
+        "canvas": 0
+      },
+      "after": {
+        "path": "/work/readaloud",
+        "dialogs": 0,
+        "canvas": 0
+      }
+    },
+    {
+      "name": "arrow_right",
+      "before": {
+        "path": "/work/readaloud",
+        "dialogs": 0,
+        "canvas": 0
+      },
+      "after": {
+        "path": "/work/sparknest",
+        "dialogs": 0,
+        "canvas": 0
+      }
+    },
+    {
+      "name": "escape",
+      "before": {
+        "path": "/work/sparknest",
+        "dialogs": 0,
+        "canvas": 0
+      },
+      "after": {
+        "path": "/work",
+        "dialogs": 0,
+        "canvas": 0
+      }
+    },
+    {
+      "name": "browser_back",
+      "before": {
+        "path": "/work",
+        "dialogs": 0,
+        "canvas": 0
+      },
+      "after": {
+        "path": "blank",
+        "dialogs": 0,
+        "canvas": 0
+      }
+    }
+  ]
+}
