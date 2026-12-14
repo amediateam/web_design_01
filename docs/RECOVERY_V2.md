@@ -27,3 +27,10 @@
 | 15 Release | HOLD | Draft PR only; no deployment or merge |
 
 The code added in this branch is not the original production source. No original binary or source text is redistributed. Next.js App Router was selected because actual production paths establish it. No final recovery sign-off.
+
+## Verification of implementation commit 6ca463ab724284e06aaa37f077b4855f67c7edfb
+
+- [Build run 49252426586](https://github.com/amediateam/web_design_01/actions/runs/49252426586): npm install, 7/7 unit tests, production build, six HTTP routes, and 404 smoke test passed. Geist 1.9.2 installed.
+- [Deep run 49252426656](https://github.com/amediateam/web_design_01/actions/runs/49252426656): both jobs succeeded; inventory confirms 24/24 observed lazy IDs available after correcting CSS classification, 25 runtime IDs available overall; 52 assets, 367 unique module IDs, 0 original sources. All 26 observed initial browser resource paths were found in the inventory (comparison against previous browser artifact). No exhaustive coverage guarantee.
+- 12/12 viewport pairs HTTP 200, no local JS page errors or horizontal overflow; 6/6 local interactions passed (lazy dialog, next/previous key, Escape, search, client navigation). Local font confirmed GeistSans. Pixel delta 1.86–18.33%, mean 9.01%, worse than earlier 6.64%; visual parity explicitly FAIL. Placeholder media and incomplete content remain. Original external resources were blocked by test policy, so this is restricted viewport comparison only.
+- No merge, production deployment, server logic reconstruction or claim of original-source parity. Source map, original media, complete behavior, API contract and final release gates remain open/HOLD.
