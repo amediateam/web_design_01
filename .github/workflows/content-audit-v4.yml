@@ -1,0 +1,25 @@
+name: V4 deep page structure audit
+on:
+  push:
+    branches: ['recovery/production-audit']
+    paths: ['tools/content-audit-v4.mjs','.github/workflows/content-audit-v4.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/content-parser --ignore-scripts --no-audit --no-fund parse5@7.2.1
+      - run: NODE_PATH=/tmp/content-parser/node_modules node tools/content-audit-v4.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: content-audit-v4
+          path: recovery-output/content-audit-v4.json
+          retention-days: 7
