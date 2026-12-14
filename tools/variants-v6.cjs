@@ -1,0 +1,3 @@
+const fs=require('node:fs');const p='recovery-output/semantic-v5.json',graph=JSON.parse(fs.readFileSync(p));
+const fields=['imports','lazy','signals','jsx','events','routeHints'];const rows=graph.modules.filter(m=>m.variants>1).map(m=>{const ds=m.declarations;return {id:m.id,variants:ds.map(d=>({chunk:d.chunk,sha256:d.sha256,bytes:d.bytes,...Object.fromEntries(fields.map(f=>[f,d[f]]))})),sameSignatures:fields.every(f=>ds.every(d=>JSON.stringify(d[f])===JSON.stringify(ds[0][f]))),status:'UNRESOLVED_NO_SEMANTIC_EQUIVALENCE_PROOF'};});
+fs.writeFileSync('recovery-output/variants-v6.json',JSON.stringify(rows,null,2));for(const r of rows)console.log('VARIANT_V6',JSON.stringify(r));console.log('VARIANT_TOTAL',rows.length);
