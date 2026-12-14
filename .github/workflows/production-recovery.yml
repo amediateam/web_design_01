@@ -1,0 +1,43 @@
+name: Production recovery audit
+on:
+  push:
+    branches: ['recovery/production-audit']
+    paths: ['.github/workflows/production-recovery.yml', 'tools/recover.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Python syntax
+        run: python3 -m py_compile tools/recover.py
+      - name: Collect public production evidence
+        run: |
+          timeout 180s python3 tools/recover.py --url https://www.nabilbakour.com/ --entry /blueprintlab --limit 150
+      - name: Summarize recovered evidence without publishing raw source
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("recovery-output/report.json")
+          if not p.exists():
+              print("No report produced")
+              raise SystemExit(1)
+          r=json.loads(p.read_text())
+          print(json.dumps({k: len(r[k]) for k in ("assets","edges","sources","failures","pending")}))
+          for a in r["assets"]:
+              print(a["url"].split("?")[0], a["bytes"], a["content_type"])
+          for f in r["failures"][:20]:
+              print("FAIL",f["url"].split("?")[0],f["error"][:150])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-recovery-report
+          path: recovery-output/report.json
+          if-no-files-found: warn
+          retention-days: 1
