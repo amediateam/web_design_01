@@ -26,3 +26,7 @@ Differing factory hashes under the same ID: 13772, 14108, 62212, 70191, 80237, 9
 
 ## Open gates
 Original source recovery OPEN, exact vendor classification PARTIAL, nine module variants unresolved, original gestures/motion/canvas/playback HOLD, media rights HOLD, backend and API contracts HOLD, original content HOLD, visual parity not accepted, final release HOLD. Main unchanged, PR #1 remains draft. No authorization inferred from public accessibility.
+
+## Verified browser result
+
+[Run 49257403115](https://github.com/amediateam/web_design_01/actions/runs/49257403115), job 151542470008, completed SUCCESS for implementation commit e96ff49d75bf411a51547055f47002f2abbbaa61. 8 V4 checks + 11 V5 checks + 6 previous interaction checks = 25 successful local checks (includes overlapping scenarios, not 25 independent production behaviors). New checks: media next/previous drag, short/vertical drag ignored, no wrap, cancellation smoke, project next/previous drag, Escape close, Canvas drawing and resize. Mouse-driven pointer gestures tested; physical touch, active cancellation and actual media playback remain unverified. Canvas diagnostic is not the original algorithm. 12/12 viewport comparisons returned local HTTP 200, zero local page errors and horizontal overflow; mean pixel delta 6.5433%, unchanged from V4 under restricted capture. Strict gate 0/12 PASS, FAIL_OR_UNVERIFIED. No visual equivalence claim. No release approval. Main unchanged.
