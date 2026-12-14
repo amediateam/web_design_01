@@ -1,0 +1,3 @@
+/* Observed values from V3 geometry; other tokens inferred. */
+:root{color-scheme:light;--ink:oklch(.145 0 0);--paper:oklch(1 0 0);--surface:var(--paper);--subtle:oklch(97% 0 0);--muted:oklch(55.6% 0 0);--line:oklch(92.2% 0 0);--primary:oklch(20.5% 0 0);--radius:.625rem;--header-h:72px;--article-main:747px;--article-content:585px;--motion-fast:160ms;--motion-ease:cubic-bezier(.2,.65,.35,1)}
+@media(max-width:700px){:root{--header-h:96px}}

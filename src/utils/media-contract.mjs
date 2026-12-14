@@ -1,0 +1,3 @@
+const pathPattern=/^\/media\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.(?:png|jpe?g|webp|avif|mp4|webm)$/i;
+export function isApprovedMedia(item){return !!item&&['image','video'].includes(item.kind)&&typeof item.src==='string'&&pathPattern.test(item.src)&&typeof item.rightsEvidence==='string'&&item.rightsEvidence.trim().length>0&&typeof item.alt==='string'&&(item.kind==='video'?/\.(mp4|webm)$/i.test(item.src):/\.(png|jpe?g|webp|avif)$/i.test(item.src))&&Number.isFinite(item.ratio)&&item.ratio>=.25&&item.ratio<=4;}
+export function selectApprovedMedia(manifest,key){const items=manifest[key];return Array.isArray(items)?items.filter(isApprovedMedia):[];}
