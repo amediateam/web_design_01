@@ -19,3 +19,6 @@ Nine repeated factory IDs: 13772, 14108, 62212, 70191, 80237, 91794, 92774, 9643
 
 ## Remaining acceptance gates
 Original Source Maps OPEN; nine semantic equivalence gates OPEN; original motion/Canvas and full interaction parity HOLD; original text/media rights and API/server implementation HOLD; visual strict gate not accepted; release HOLD. No main merge or deployment. All new implementation is independent, not original source.
+
+## Final V6 verification
+[Run 49259139860](https://github.com/amediateam/web_design_01/actions/runs/49259139860): SUCCESS on 73797690415a5d94e59d3cf1607f31de8ebad549. 39 local browser checks passed (8 V4 + 11 V5 + 14 V6 + 6 baseline); route opening, ArrowRight and Escape after listener readiness passed. Restricted viewport mean difference 6.5225%; strict gate 0/12. No parity approval.
