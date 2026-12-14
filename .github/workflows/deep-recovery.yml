@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   inventory:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +20,20 @@ jobs:
         run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/runtime-map.cjs
       - name: Recollect including resolved runtime paths
         run: timeout 240s python3 tools/recover.py --url https://www.nabilbakour.com/ --entry /work --entry /about --entry /blueprintlab --entry /changelog --entry /status --entry-list recovery-output/runtime-entries.json --limit 700 --media
+      - name: Resolve newly discovered runtime IDs
+        run: |
+          cp recovery-output/runtime-entries.json /tmp/runtime-first.json
+          NODE_PATH=/tmp/recovery-parser/node_modules node tools/runtime-map.cjs
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("recovery-output/runtime-entries.json")
+          p.write_text(json.dumps(sorted(set(json.loads(p.read_text())) | set(json.loads(Path("/tmp/runtime-first.json").read_text())))))
+          PY
+      - name: Final bounded collection
+        run: timeout 240s python3 tools/recover.py --url https://www.nabilbakour.com/ --entry /work --entry /about --entry /blueprintlab --entry /changelog --entry /status --entry-list recovery-output/runtime-entries.json --limit 700 --media
+      - name: Final runtime inventory
+        run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/runtime-map.cjs
       - name: Map actual module dependencies
         run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/map-webpack.cjs > recovery-output/module-summary.txt
       - run: python3 tools/summarize-v2.py
@@ -34,7 +48,7 @@ jobs:
             recovery-output/summary-v2.json
           retention-days: 7
   compare:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4

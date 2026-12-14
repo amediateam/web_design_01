@@ -4,7 +4,7 @@ import argparse, base64, hashlib, json, re
 from collections import deque
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote, unquote_to_bytes
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, HTTPRedirectHandler
 from html.parser import HTMLParser
 
 class Links(HTMLParser):
@@ -32,6 +32,12 @@ def main():
     a=p.parse_args()
     origin=urlsplit(a.url)
     if origin.scheme not in ("http","https"): p.error("HTTP(S) URL required")
+    class SameOriginRedirect(HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            s=urlsplit(newurl)
+            if (s.scheme,s.netloc)!=(origin.scheme,origin.netloc): raise ValueError("cross-origin redirect blocked")
+            return super().redirect_request(req,fp,code,msg,headers,newurl)
+    opener=build_opener(SameOriginRedirect())
     out=a.out; out.mkdir(parents=True,exist_ok=True)
     queue=deque(); seen=set(); records=[]; edges=[]; sources=[]; failures=[]
     def add(ref, parent, kind):
@@ -77,7 +83,7 @@ def main():
         for f in sorted(a.local.rglob("*")):
             if f.is_file() and f.suffix in (".js",".mjs",".css",".map",".html"): add("/"+f.relative_to(a.local).as_posix(),a.url,"local_inventory")
     while queue and len(records)+sum(1 for f in failures if f.get("fetch"))<a.limit:
-        u=queue.popleft(); path=urlsplit(u).path; headers={}
+        u=queue.popleft(); path=urlsplit(u).path; headers={}; status=None; final_url=u
         try:
             if a.local:
                 root=a.local.resolve()
@@ -86,7 +92,8 @@ def main():
                 if f.is_dir(): f=f/"index.html"
                 body=f.read_bytes()
             else:
-                with urlopen(Request(u,headers={"User-Agent":"SourceRecovery/1.0"}),timeout=15) as r:
+                with opener.open(Request(u,headers={"User-Agent":"SourceRecovery/2.1"}),timeout=15) as r:
+                    status=r.status; final_url=r.geturl()
                     final=urlsplit(r.geturl())
                     if (final.scheme,final.netloc)!=(origin.scheme,origin.netloc): raise ValueError("cross-origin redirect")
                     headers={k.lower():v for k,v in r.headers.items()}
@@ -96,7 +103,7 @@ def main():
             failures.append({"url":u,"fetch":True,"error":str(e)}); continue
         sha=hashlib.sha256(body).hexdigest()
         suffix=Path(path).suffix[:12]
-        records.append({"url":u,"sha256":sha,"bytes":len(body),"file":put("raw",sha+suffix,body),"content_type":headers.get("content-type")})
+        records.append({"url":u,"sha256":sha,"bytes":len(body),"file":put("raw",sha+suffix,body),"content_type":headers.get("content-type"),"status":status,"final_url":final_url})
         txt=body.decode("utf-8",errors="replace")
         if path.endswith(".map"):
             map_extract(body,u); continue

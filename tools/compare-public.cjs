@@ -4,16 +4,17 @@ const widths=[390,1440], output=[], interactions=[];
 const origin='https://www.nabilbakour.com', local='http://127.0.0.1:3000';
 async function capture(browser,base,route,width){
  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
- const page=await ctx.newPage();const errors=[], failed=[];
+ const page=await ctx.newPage();const errors=[], failed=[], resources=new Set();
+ page.on('response',r=>{const u=new URL(r.url());if(u.origin===base&&/\.(js|css|woff2?|png|jpe?g|webp|avif|svg|mp4|webm)$/.test(u.pathname))resources.add(u.pathname);});
  page.on('pageerror',e=>errors.push(e.name));page.on('requestfailed',r=>failed.push(r.resourceType()));
  // Public read-only navigation; never send writes, tracking calls, or external requests.
  await ctx.route('**/*',r=>{const u=new URL(r.request().url());return ['GET','HEAD'].includes(r.request().method())&&u.origin===base&&!u.pathname.startsWith('/api/')?r.continue():r.abort();});
  try{
  const res=await page.goto(base+route,{waitUntil:'domcontentloaded',timeout:25000});
  await page.waitForTimeout(700);
- const metrics=await page.evaluate(()=>({title:document.title,headingCount:document.querySelectorAll('h1,h2,h3').length,links:document.querySelectorAll('a[href]').length,buttons:document.querySelectorAll('button').length,images:document.images.length,scrollHeight:document.documentElement.scrollHeight,overflow:document.documentElement.scrollWidth>innerWidth,fonts:document.fonts.status,canvas:document.querySelectorAll('canvas').length}));
+ const metrics=await page.evaluate(()=>({title:document.title,headingCount:document.querySelectorAll('h1,h2,h3').length,links:document.querySelectorAll('a[href]').length,buttons:document.querySelectorAll('button').length,images:document.images.length,scrollHeight:document.documentElement.scrollHeight,overflow:document.documentElement.scrollWidth>innerWidth,fonts:document.fonts.status,canvas:document.querySelectorAll('canvas').length,style:(()=>{const b=getComputedStyle(document.body),h=document.querySelector('h1'),s=h?getComputedStyle(h):null;return {bodyFont:b.fontFamily,bodySize:b.fontSize,background:b.backgroundColor,color:b.color,headingSize:s?.fontSize,headingWeight:s?.fontWeight};})(),navCount:document.querySelectorAll('nav').length}));
  const screenshot=await page.screenshot({animations:'disabled',timeout:15000});
- return {status:res?.status(),finalPath:new URL(page.url()).pathname,metrics,errors,failed:failed.length,screenshot};
+ return {status:res?.status(),finalPath:new URL(page.url()).pathname,metrics,errors,failed:failed.length,resources:[...resources].sort(),screenshot};
  }catch(e){return {error:e.name,message:String(e.message).split('\n')[0].slice(0,160)};}finally{await ctx.close();}
 }
 function difference(a,b){if(!a||!b)return null;const x=PNG.sync.read(a),y=PNG.sync.read(b);if(x.width!==y.width||x.height!==y.height)return null;let different=0,total=x.width*x.height;for(let i=0;i<x.data.length;i+=4)if(Math.max(...[0,1,2].map(c=>Math.abs(x.data[i+c]-y.data[i+c])))>20)different++;return +(different/total*100).toFixed(2);}
