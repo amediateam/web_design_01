@@ -13,6 +13,11 @@ class Links(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
         if tag=="script" and a.get("src"): self.refs.append(a["src"])
+        if tag in ("img","video","source","audio"):
+            for k in ("src","poster"):
+                if a.get(k): self.refs.append(a[k])
+            for part in a.get("srcset","").split(","):
+                if part.strip(): self.refs.append(part.strip().split()[0])
         if tag=="link" and a.get("href") and any(x in a.get("rel","").split() for x in ("stylesheet","modulepreload","preload","manifest")): self.refs.append(a["href"])
 
 def main():
@@ -20,6 +25,8 @@ def main():
     p.add_argument("--url",required=True)
     p.add_argument("--local",type=Path)
     p.add_argument("--entry",action="append",default=[])
+    p.add_argument("--entry-list",type=Path)
+    p.add_argument("--media",action="store_true",help="collect same-origin media references, not external resources")
     p.add_argument("--out",type=Path,default=Path("recovery-output"))
     p.add_argument("--limit",type=int,default=300)
     a=p.parse_args()
@@ -63,6 +70,8 @@ def main():
             failures.append({"url":owner,"error":"invalid map: "+str(e)}); return False
     add(a.url,a.url,"entry")
     for ref in a.entry: add(ref,a.url,"entry")
+    if a.entry_list:
+        for ref in json.loads(a.entry_list.read_text()): add(ref,a.url,"discovered_entry")
     for ref in ("/.vite/manifest.json","/manifest.json","/assets/manifest.json"): add(ref,a.url,"manifest_probe")
     if a.local:
         for f in sorted(a.local.rglob("*")):
@@ -93,7 +102,10 @@ def main():
             map_extract(body,u); continue
         if "text/html" in headers.get("content-type","") or txt.lstrip().lower().startswith(("<!doctype html","<html")):
             parser=Links(); parser.feed(txt)
-            for ref in parser.refs: add(ref,u,"html")
+            for ref in parser.refs:
+                if a.media or not re.search(r"\.(?:png|jpe?g|webp|avif|gif|svg|mp4|webm|mp3|woff2?)(?:\?|$)|/_next/image\?",ref,re.I): add(ref,u,"html")
+            for ref in re.findall(r"(?:/_next/|static/chunks/|static/css/)[A-Za-z0-9_./()%+-]+\.(?:js|css)",txt):
+                add("/_next/"+ref if ref.startswith("static/") else ref,u,"embedded_next_reference")
             continue
         if path.endswith(".json"):
             try:
@@ -103,6 +115,9 @@ def main():
                         for ref in [v.get("file")]+v.get("css",[])+v.get("assets",[]):
                             if isinstance(ref,str): add("/"+ref.lstrip("/"),u,"manifest")
             except (ValueError,AttributeError,TypeError): pass
+        if path.endswith(".css") and a.media:
+            for ref in re.findall(r"""url\(\s*[\'"]?([^\s\'"\)]+)""",txt):
+                if not ref.startswith(("data:","#")): add(ref,u,"css_media")
         if path.endswith((".js",".mjs",".css")):
             refs=re.findall(r"""['"]((?:\.{1,2}/|/|assets/)[^'"\s]{1,500}\.(?:m?js|css)(?:\?[^'"\s]*)?)['"]""",txt)
             for ref in refs: add("/"+ref if ref.startswith("assets/") else ref,u,"heuristic_reference")
@@ -115,6 +130,8 @@ def main():
                     except Exception as e: failures.append({"url":u,"error":"invalid inline map: "+str(e)})
                 else: add(ref,u,"map_directive")
             add(path+".map",u,"adjacent_map_probe")
+            if path.endswith((".js",".mjs")) and "SourceMappingURL" not in txt and "sourceMappingURL" not in txt:
+                pass  # Header and adjacent probes above are authoritative; do not guess private paths.
     report={"origin":a.url,"mode":"local" if a.local else "http","assets":records,"edges":edges,"sources":sources,"failures":failures,"pending":list(queue)}
     (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(f"assets={len(records)} sources={len(sources)} failures={len(failures)} pending={len(queue)}")

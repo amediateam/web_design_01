@@ -34,9 +34,10 @@ for(const asset of report.assets) {
         walk(f.body,x=>{
           if(x.type==='CallExpression'){
             if(req&&x.callee.type==='Identifier'&&x.callee.name===req&&typeof x.arguments[0]?.value==='number') imports.push(x.arguments[0].value);
-            if(x.callee.type==='MemberExpression'){
-              const method=key(x.callee.property);
-              if(req&&x.callee.object.name===req){
+            const callee=x.callee.type==='SequenceExpression'?x.callee.expressions.at(-1):x.callee;
+            if(callee.type==='MemberExpression'){
+              const method=key(callee.property);
+              if(req&&callee.object.name===req){
                 if(method==='e'&&typeof x.arguments[0]?.value==='number')lazy.push(x.arguments[0].value);
                 if(method==='d'&&x.arguments[1]?.type==='ObjectExpression')for(const q of x.arguments[1].properties)exports.push(String(key(q.key)));
               }

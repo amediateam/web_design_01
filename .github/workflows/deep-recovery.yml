@@ -1,0 +1,64 @@
+name: Deep recovery V2
+on:
+  push:
+    branches: ['recovery/production-audit']
+    paths: ['.github/workflows/deep-recovery.yml','tools/runtime-map.cjs','tools/compare-public.cjs','tools/summarize-v2.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile tools/recover.py
+      - run: npm install --prefix /tmp/recovery-parser --ignore-scripts --no-audit --no-fund acorn@8.15.0
+      - name: Crawl observed public route candidates
+        run: timeout 180s python3 tools/recover.py --url https://www.nabilbakour.com/ --entry /work --entry /about --entry /blueprintlab --entry /changelog --entry /status --limit 400
+      - name: Resolve webpack chunk filenames statically
+        run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/runtime-map.cjs
+      - name: Recollect including resolved runtime paths
+        run: timeout 240s python3 tools/recover.py --url https://www.nabilbakour.com/ --entry /work --entry /about --entry /blueprintlab --entry /changelog --entry /status --entry-list recovery-output/runtime-entries.json --limit 700 --media
+      - name: Map actual module dependencies
+        run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/map-webpack.cjs > recovery-output/module-summary.txt
+      - run: python3 tools/summarize-v2.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-recovery-metadata
+          path: |
+            recovery-output/report.json
+            recovery-output/runtime-map.json
+            recovery-output/module-map.json
+            recovery-output/summary-v2.json
+          retention-days: 7
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npm install --prefix /tmp/recovery-browser --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+      - run: /tmp/recovery-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Compare public pages and local reconstruction
+        run: |
+          npm run start -- --hostname 127.0.0.1 >/tmp/recovery-server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH=/tmp/recovery-browser/node_modules node tools/compare-public.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-comparison-metadata
+          path: recovery-output/browser-comparison.json
+          retention-days: 7
