@@ -1,0 +1,51 @@
+name: V5 semantic module audit
+on:
+  push:
+    branches: ['recovery/production-audit']
+    paths: ['.github/workflows/semantic-v5.yml','tools/semantic-v5.cjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile tools/recover.py
+      - run: npm install --prefix /tmp/recovery-parser --ignore-scripts --no-audit --no-fund acorn@8.15.0
+      - name: Crawl observed public route candidates
+        run: timeout 180s python3 tools/recover.py --url https://www.nabilbakour.com/ --entry /work --entry /about --entry /blueprintlab --entry /changelog --entry /status --limit 400
+      - name: Resolve webpack chunk filenames statically
+        run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/runtime-map.cjs
+      - name: Recollect including resolved runtime paths
+        run: timeout 240s python3 tools/recover.py --url https://www.nabilbakour.com/ --entry /work --entry /about --entry /blueprintlab --entry /changelog --entry /status --entry-list recovery-output/runtime-entries.json --limit 700 --media
+      - name: Resolve newly discovered runtime IDs
+        run: |
+          cp recovery-output/runtime-entries.json /tmp/runtime-first.json
+          NODE_PATH=/tmp/recovery-parser/node_modules node tools/runtime-map.cjs
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("recovery-output/runtime-entries.json")
+          p.write_text(json.dumps(sorted(set(json.loads(p.read_text())) | set(json.loads(Path("/tmp/runtime-first.json").read_text())))))
+          PY
+      - name: Final bounded collection
+        run: timeout 240s python3 tools/recover.py --url https://www.nabilbakour.com/ --entry /work --entry /about --entry /blueprintlab --entry /changelog --entry /status --entry-list recovery-output/runtime-entries.json --limit 700 --media
+      - name: Final runtime inventory
+        run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/runtime-map.cjs
+      - name: Map actual module dependencies
+        run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/map-webpack.cjs > recovery-output/module-summary.txt
+      - run: python3 tools/summarize-v2.py
+      - run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/semantic-v5.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semantic-v5-metadata
+          path: |
+            recovery-output/report.json
+            recovery-output/runtime-map.json
+            recovery-output/module-map.json
+            recovery-output/summary-v2.json
+            recovery-output/semantic-v5.json
+          retention-days: 7
