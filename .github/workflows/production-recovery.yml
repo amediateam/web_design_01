@@ -17,6 +17,10 @@ jobs:
       - name: Collect public production evidence
         run: |
           timeout 180s python3 tools/recover.py --url https://www.nabilbakour.com/ --entry /blueprintlab --limit 150
+      - name: Install pinned static parser
+        run: npm install --prefix /tmp/recovery-parser --ignore-scripts --no-audit --no-fund acorn@8.15.0
+      - name: Analyze webpack module graph
+        run: NODE_PATH=/tmp/recovery-parser/node_modules node tools/map-webpack.cjs recovery-output
       - name: Summarize recovered evidence without publishing raw source
         if: always()
         run: |
@@ -38,6 +42,8 @@ jobs:
         if: always()
         with:
           name: production-recovery-report
-          path: recovery-output/report.json
+          path: |
+            recovery-output/report.json
+            recovery-output/module-map.json
           if-no-files-found: warn
           retention-days: 1
