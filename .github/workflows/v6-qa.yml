@@ -1,0 +1,53 @@
+name: V6 touch and video QA
+on:
+  push:
+    branches: ['recovery/production-audit']
+    paths: ['.github/workflows/v6-qa.yml','tools/v6-local-browser.cjs','src/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - name: Generate independent silent test video
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          mkdir -p public/media
+          ffmpeg -hide_banner -loglevel error -f lavfi -i testsrc2=size=320x180:rate=24 -t 4 -an -c:v libvpx-vp9 -b:v 160k -y public/media/recovery-test.webm
+          sha256sum public/media/recovery-test.webm
+      - run: npm run build
+        env:
+          RECOVERY_TEST_VIDEO: '1'
+      - run: npm install --prefix /tmp/recovery-browser --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+      - run: /tmp/recovery-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser component checks and read-only comparison
+        run: |
+          npm run start -- --hostname 127.0.0.1 >/tmp/recovery-server.log 2>&1 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH=/tmp/recovery-browser/node_modules node tools/v4-local-browser.cjs
+          NODE_PATH=/tmp/recovery-browser/node_modules node tools/v5-local-browser.cjs
+          NODE_PATH=/tmp/recovery-browser/node_modules node tools/v6-local-browser.cjs
+          NODE_PATH=/tmp/recovery-browser/node_modules node tools/compare-public.cjs
+          python3 tools/acceptance_gate.py || test "$?" = 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v6-qa-metadata
+          path: |
+            recovery-output/browser-comparison.json
+            recovery-output/acceptance-gate.json
+          retention-days: 7

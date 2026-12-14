@@ -1,0 +1,27 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const base='http://127.0.0.1:3000';
+(async()=>{const browser=await chromium.launch({headless:true});let passed=0;try{
+const ctx=await browser.newContext({viewport:{width:390,height:900},isMobile:true,hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'});
+const page=await ctx.newPage(),cdp=await ctx.newCDPSession(page);
+const check=async(name,fn)=>{await fn();passed++;console.log('V6_CHECK',name);};
+await page.goto(base+'/work/dakira');
+const surface=page.getByLabel('Media swipe area',{exact:true});await surface.scrollIntoViewIfNeeded();
+const media=n=>page.getByRole('img',{name:'Media '+n+' of 4 · pending'});
+await surface.evaluate(e=>{e.dataset.touchEvents='0';e.addEventListener('pointerdown',x=>{if(x.pointerType==='touch'){e.dataset.touchEvents=String(Number(e.dataset.touchEvents)+1);e.dataset.lastPointer=String(x.pointerId)}});});
+const start=async()=>{const r=await surface.boundingBox();const x=Math.round(r.x+r.width/2),y=Math.round(r.y+r.height/2);await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});await page.waitForFunction(()=>document.querySelector('[aria-label="Media swipe area"]').dataset.dragging==='true');return {x,y};};
+const end=async(p,dx,dy=0)=>{for(let i=1;i<=5;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:p.x+dx*i/5,y:p.y+dy*i/5,id:1}]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
+await check('touch_next',async()=>{await end(await start(),-100);await media(2).waitFor();assert.equal(await surface.getAttribute('data-touch-events'),'1');});
+await check('touch_previous',async()=>{await end(await start(),100);await media(1).waitFor();});
+await check('active_touch_cancel',async()=>{await start();const held=await surface.evaluate(e=>e.hasPointerCapture(Number(e.dataset.lastPointer)));assert.equal(held,true);await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await page.waitForFunction(()=>document.querySelector('[aria-label="Media swipe area"]').dataset.dragging==='false');await media(1).waitFor();assert.equal(await surface.evaluate(e=>e.hasPointerCapture(Number(e.dataset.lastPointer))),false);});
+await check('touch_after_cancel',async()=>{await end(await start(),-100);await media(2).waitFor();});
+await check('touch_short',async()=>{await end(await start(),-20);await media(2).waitFor();});
+await ctx.close();
+const p=await browser.newPage();await p.goto(base+'/recovery-diagnostics');const video=p.locator('video');await video.waitFor();
+await check('fixture_metadata',async()=>{await p.waitForFunction(()=>{const v=document.querySelector('video');return v.readyState>=1&&Number.isFinite(v.duration)&&v.duration>1&&v.videoWidth===320&&v.videoHeight===180});const info=await video.evaluate(v=>({duration:v.duration,width:v.videoWidth,height:v.videoHeight,paused:v.paused}));assert.equal(info.paused,true);console.log('VIDEO_FIXTURE',JSON.stringify(info));});
+await check('fixture_play_decoded',async()=>{await video.evaluate(async v=>{v.muted=true;await v.play()});await p.waitForFunction(()=>{const v=document.querySelector('video');return !v.paused&&v.currentTime>.1&&v.readyState>=2});});
+await check('fixture_seek_pause',async()=>{await video.evaluate(v=>{v.pause();v.currentTime=1});await p.waitForFunction(()=>{const v=document.querySelector('video');return v.paused&&!v.seeking&&Math.abs(v.currentTime-1)<.15});});
+await check('fixture_visibility_pause',async()=>{await video.evaluate(async v=>{await v.play();Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'));delete document.hidden;});await p.waitForFunction(()=>document.querySelector('video').paused);});
+await check('fixture_unmount_pause',async()=>{await video.evaluate(async v=>{await v.play();window.__detachedVideo=v;});await p.getByRole('button',{name:'Remove test video'}).click();await video.waitFor({state:'detached'});await p.waitForFunction(()=>window.__detachedVideo.paused);});
+await p.close();console.log('V6_LOCAL_TOTAL',passed);
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

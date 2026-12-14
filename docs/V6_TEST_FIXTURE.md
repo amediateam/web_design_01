@@ -1,0 +1,2 @@
+# V6 diagnostic video
+The CI workflow generates a four-second silent 320x180 WebM from FFmpeg testsrc2. No external media is downloaded or redistributed. This fixture is used only in a diagnostic build via RECOVERY_TEST_VIDEO=1. It is not added to the original-media manifest or counted as restored original content. Actual decode, play, seek, pause, simulated visibility and unmount are tested in Chromium. CDP touch input is emulated browser touch, not a physical mobile device.
