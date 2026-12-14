@@ -1,0 +1,4 @@
+'use client';
+import {useEffect,useRef} from 'react';
+// Independent diagnostic only: no original artwork, algorithm or animation reproduced.
+export function CanvasDiagnostic(){const ref=useRef(null);useEffect(()=>{const canvas=ref.current,ctx=canvas.getContext('2d');if(!ctx)return;const draw=()=>{const r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);ctx.fillStyle='#f2f2f2';ctx.fillRect(0,0,r.width,r.height);ctx.strokeStyle='#777';ctx.lineWidth=1;ctx.strokeRect(r.width*.25,r.height*.25,r.width*.5,r.height*.5);canvas.dataset.ready='true';};const ro=new ResizeObserver(draw);ro.observe(canvas);draw();return()=>ro.disconnect();},[]);return <canvas ref={ref} className="canvas-diagnostic" role="img" aria-label="Independent canvas test pattern"/>;}
